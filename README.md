@@ -1,6 +1,6 @@
-# CKA Labs — Killercoda Edition (Questions 1–15)
+# CKA 2026 — Killercoda Practice Labs (Questions 1–15)
 
-Hands-on CKA practice labs structured in the `CKA-PREP` format for the **Killercoda CKA Playground**.
+Hands-on CKA practice labs structured in the `CKA-PREP` format for the **Killercoda CKA Playground** (`https://github.com/peacechan11/cka-2026`).
 
 ## Repository Structure
 
@@ -35,8 +35,8 @@ Each question has its own folder named `Question-X` (`Question-1` through `Quest
 1. Open the CKA Playground: https://killercoda.com/playgrounds/scenario/cka
 2. Clone this repository:
    ```bash
-   git clone https://github.com/peacechan11/<YOUR-REPO-NAME>
-   cd <YOUR-REPO-NAME>
+   git clone https://github.com/peacechan11/cka-2026.git
+   cd cka-2026
    ```
 3. Make the question scripts executable and run setup (example for Question 1):
    ```bash

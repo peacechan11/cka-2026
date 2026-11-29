@@ -1,4 +1,4 @@
-# CKA Exam Questions & Answers (1–15)
+# CKA Exam Questions & Answers (1–16)
 
 Questions and solutions extracted from the provided PDF (`Questions and Answers PDF`, Version 11.0).
 
@@ -636,4 +636,73 @@ Questions and solutions extracted from the provided PDF (`Questions and Answers 
 4. Verify with `curl`:
    ```bash
    curl --tls-max 1.2 https://web.k8s.local
+   ```
+
+---
+
+### Question 16 *(CKA-PREP Gateway API)*
+- **Namespace:** `web-app`
+- **Context:**
+  You have an existing web application deployed in a Kubernetes cluster using an Ingress resource named `web`.
+  You must migrate the existing Ingress configuration to the new Kubernetes Gateway API, maintaining the existing HTTPS access configuration.
+- **Task:**
+  - Create a `Gateway` resource named `web-gateway` with hostname `gateway.web.k8s.local` that maintains the existing TLS and listener configuration from the existing Ingress resource named `web`.
+  - Create an `HTTPRoute` resource named `web-route` with hostname `gateway.web.k8s.local` that maintains the existing routing rules from the current Ingress resource named `web`.
+  - Note: A `GatewayClass` named `nginx-class` is already installed in the cluster.
+
+#### Answer / Solution
+1. Inspect the existing Secret, Ingress, and GatewayClass:
+   ```bash
+   kubectl get secret -n web-app
+   kubectl describe ingress -n web-app web
+   kubectl get gatewayclass
+   ```
+2. Create the `Gateway` (`web-gateway`):
+   ```bash
+   cat <<EOF | kubectl apply -f -
+   apiVersion: gateway.networking.k8s.io/v1
+   kind: Gateway
+   metadata:
+     name: web-gateway
+     namespace: web-app
+   spec:
+     gatewayClassName: nginx-class
+     listeners:
+     - name: https
+       protocol: HTTPS
+       port: 443
+       hostname: gateway.web.k8s.local
+       tls:
+         mode: Terminate
+         certificateRefs:
+         - kind: Secret
+           name: web-tls
+   EOF
+   ```
+3. Create the `HTTPRoute` (`web-route`):
+   ```bash
+   cat <<EOF | kubectl apply -f -
+   apiVersion: gateway.networking.k8s.io/v1
+   kind: HTTPRoute
+   metadata:
+     name: web-route
+     namespace: web-app
+   spec:
+     parentRefs:
+     - name: web-gateway
+     hostnames:
+     - "gateway.web.k8s.local"
+     rules:
+     - matches:
+       - path:
+           type: PathPrefix
+           value: /
+       backendRefs:
+       - name: web-service
+         port: 80
+   EOF
+   ```
+4. Verify:
+   ```bash
+   kubectl get gateway,httproute -n web-app
    ```

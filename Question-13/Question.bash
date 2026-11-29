@@ -6,4 +6,10 @@
 
 # Task:
 # 1. Identify the broken cluster components (check kubectl, crictl ps -a, /etc/kubernetes/manifests).
-# 2. Fix the configuration of all broken cluster components so kube-apiserver and the cluster are healthy.
+# 2. Fix /etc/kubernetes/manifests/kube-apiserver.yaml:
+#    - Ensure --etcd-servers points to the valid endpoint (port 2379)
+#    - Ensure the client certificate and key paths are valid:
+#      --etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt
+#      --etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt
+#      --etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key
+# 3. Verify kube-apiserver and the cluster are healthy.

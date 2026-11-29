@@ -1,6 +1,6 @@
 # CKA 2026 — Killercoda Practice Labs (Questions 1–16)
 
-Hands-on CKA practice labs structured in the `CKA-PREP` format for the **Killercoda CKA Playground** (`https://github.com/peacechan11/cka-2026`).
+Hands-on CKA practice labs for the **Killercoda CKA Playground** (`https://github.com/peacechan11/cka-2026`).
 
 ## Repository Structure
 

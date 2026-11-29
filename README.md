@@ -1,10 +1,10 @@
-# CKA 2026 — Killercoda Practice Labs (Questions 1–15)
+# CKA 2026 — Killercoda Practice Labs (Questions 1–16)
 
 Hands-on CKA practice labs structured in the `CKA-PREP` format for the **Killercoda CKA Playground** (`https://github.com/peacechan11/cka-2026`).
 
 ## Repository Structure
 
-Each question has its own folder named `Question-X` (`Question-1` through `Question-15`), containing:
+Each question has its own folder named `Question-X` (`Question-1` through `Question-16`), containing:
 - `Question.bash` — The lab task description
 - `LabSetUp.bash` — Executable script to prepare the Killercoda lab environment
 - `SolutionNotes.bash` — Step-by-step solution commands
@@ -29,6 +29,7 @@ Each question has its own folder named `Question-X` (`Question-1` through `Quest
 | `Question-13` | Troubleshoot Migrated Kubeadm Cluster (`kube-apiserver`) |
 | `Question-14` | Extract cert-manager CRDs & Certificate Docs |
 | `Question-15` | Update NGINX ConfigMap to Allow TLSv1.2 |
+| `Question-16` | Migrate Ingress to Kubernetes Gateway API (`web-app`) |
 
 ## How to Use in Killercoda
 
@@ -58,5 +59,5 @@ Each question has its own folder named `Question-X` (`Question-1` through `Quest
    ```
 
 ## Recommendations
-- Most labs (`Question-1` to `Question-12`, `Question-14`, `Question-15`) can run in the same Killercoda session.
+- Most labs (`Question-1` to `Question-12`, `Question-14` to `Question-16`) can run in the same Killercoda session.
 - `Question-13` breaks `/etc/kubernetes/manifests/kube-apiserver.yaml` on `controlplane` — run it in a fresh Killercoda session or at the end.

@@ -399,35 +399,31 @@ Questions and solutions extracted from the provided PDF (`Questions and Answers 
 
 ---
 
-### Question 10 *(PDF Q78)*
-- **Host:** `ssh cka000060` *(PDF: `Cka000060`)*
+### Question 10 *(CKA-PREP Question-1-ArgoCD)*
 - **Task:**
-  Install Argo CD in the cluster by performing the following tasks:
-  - Add the official Argo CD Helm repository with the name `argo`
-  - The Argo CD CRDs have already been pre-installed in the cluster
-  - Generate a template of the Argo CD Helm chart version `7.7.3` for the `argocd` namespace and save it to `~/argo-helm.yaml`. Configure the chart to not install CRDs.
+  Install Argo CD in a Kubernetes cluster using Helm while ensuring the CRDs are not installed (as they are pre-installed):
+  1. Add the official Argo CD Helm repository with the name `argocd` (`https://argoproj.github.io/argo-helm`)
+  2. Generate a Helm template using the release name `argocd` from the Argo CD chart version `7.7.3` for the `argocd` namespace
+  3. Ensure that CRDs are not installed by configuring the chart accordingly
+  4. Save the generated YAML manifest to `/root/argo-helm.yaml`
 
 #### Answer / Solution
-1. SSH into the correct host:
+1. Add the Argo CD Helm repository:
    ```bash
-   ssh cka000060
+   helm repo add argocd https://argoproj.github.io/argo-helm
+   helm repo list
    ```
-2. Add and update the Argo CD Helm repository:
+2. Generate the Helm chart template without CRDs and save to `/root/argo-helm.yaml`:
    ```bash
-   helm repo add argo https://argoproj.github.io/argo-helm
-   helm repo update
-   ```
-3. Generate the Helm chart template without CRDs and save to `~/argo-helm.yaml`:
-   ```bash
-   helm template argocd argo/argo-cd \
+   helm template argocd argocd/argo-cd \
      --version 7.7.3 \
-     --namespace argocd \
      --set crds.install=false \
-     > ~/argo-helm.yaml
+     --namespace argocd \
+     > /root/argo-helm.yaml
    ```
-4. Verify:
+3. Verify:
    ```bash
-   head ~/argo-helm.yaml
+   cat /root/argo-helm.yaml
    ```
 
 ---
